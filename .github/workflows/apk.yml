@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: if [ -f last10-project.zip ]; then unzip -o last10-project.zip -x '.github/*'; fi
+      - run: |
+          unzip -o last10-project.zip -x '*/.github/*'
+          cp -a last10-project/. .
+          test -f package.json
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - uses: actions/setup-java@v4
